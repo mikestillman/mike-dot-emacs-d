@@ -37,6 +37,9 @@
 (when (fboundp 'tool-bar-mode) (tool-bar-mode 0))
 (unless (display-graphic-p) (menu-bar-mode -1))
 
+(when (display-graphic-p)
+  (load-theme 'wheatgrass t))
+
 (setq display-buffer-overriding-action '((display-buffer-use-some-window)))
 
 (add-hook 'emacs-startup-hook (lambda () (delete-other-windows)) t)
@@ -149,6 +152,27 @@
   :bind ([C-M-tab] . clang-format-region)
   :config
   (setq clang-format-executable "/opt/homebrew/opt/llvm/bin/clang-format"))
+
+;;;; C / C++ ----------------------------------------------------------
+
+;; Prefer tree-sitter variants for highlighting/indentation.
+(add-to-list 'major-mode-remap-alist '(c-mode   . c-ts-mode))
+(add-to-list 'major-mode-remap-alist '(c++-mode . c++-ts-mode))
+
+;; Auto-start clangd (LSP) in C/C++ buffers.
+(add-hook 'c-mode-hook      'eglot-ensure)
+(add-hook 'c++-mode-hook    'eglot-ensure)
+(add-hook 'c-ts-mode-hook   'eglot-ensure)
+(add-hook 'c++-ts-mode-hook 'eglot-ensure)
+
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               '((c-mode c-ts-mode c++-mode c++-ts-mode)
+                 . ("clangd"
+                    "--background-index"
+                    "--clang-tidy"
+                    "--header-insertion=never"
+                    "-j=8"))))
 
 (use-package tree-sitter)
 (use-package tree-sitter-langs)
