@@ -23,12 +23,19 @@
 ;;;; Core settings -----------------------------------------------------
 
 (custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
  '(compilation-ask-about-save nil)
  '(compilation-read-command nil)
  '(compilation-scroll-output t)
  '(compile-command "make ")
  '(delete-auto-save-files 1)
  '(make-backup-files nil)
+ '(package-selected-packages
+   '(clang-format eri go-mode haskell-mode just-mode magit markdown-mode
+                  tree-sitter-langs typescript-mode vterm))
  '(safe-local-variable-values '((tags-file-name . "TAGS")))
  '(tool-bar-mode nil)
  '(truncate-lines t)
@@ -58,7 +65,8 @@
 ;; Make `git help` readable in a shell buffer by stripping every char
 ;; (crude — strips everything matching ".", which happens to dodge the
 ;; pager prompt; keep as-is unless you want proper ANSI stripping).
-(setenv "PAGER" "sed s/.//g")
+;;(setenv "PAGER" "sed s/.//g")
+(setenv "GIT_PAGER" "cat")
 
 ;;;; Custom functions --------------------------------------------------
 
@@ -159,6 +167,16 @@
 (add-to-list 'major-mode-remap-alist '(c-mode   . c-ts-mode))
 (add-to-list 'major-mode-remap-alist '(c++-mode . c++-ts-mode))
 
+;; Grammar sources for `M-x treesit-install-language-grammar`.
+(setq treesit-language-source-alist
+      '((c   . ("https://github.com/tree-sitter/tree-sitter-c"))
+        (cpp . ("https://github.com/tree-sitter/tree-sitter-cpp"))))
+
+;; Auto-install missing grammars on first startup.
+(dolist (lang '(c cpp))
+  (unless (treesit-language-available-p lang)
+    (treesit-install-language-grammar lang)))
+
 ;; Auto-start clangd (LSP) in C/C++ buffers.
 (add-hook 'c-mode-hook      'eglot-ensure)
 (add-hook 'c++-mode-hook    'eglot-ensure)
@@ -179,6 +197,32 @@
 
 ;;;; Macaulay 2 --------------------------------------------------------
 
+;; Macaulay 2 start
+(load "~/.emacs-Macaulay2" t)
+;; Macaulay 2 end
+
+(message "Loaded init file: got to part 1. %s" user-init-file)
+
 (require 'macaulay2-config)
 
+;; (add-to-list 'eglot-server-programs '(M2-mode "M2-language-server"))
+
+;;;; Lean4 from d-torrance
+
+(message "Loaded init file: got to part 2. %s" user-init-file)
+
+(add-to-list 'load-path "~/src/git-from-others/dtorrance/lean4-mode")
+
+(message "Loaded init file: got to part 3. %s" user-init-file)
+
+(require 'lean4-mode)
+
+(message "Loaded init file: %s" user-init-file)
+
 ;;; init.el ends here
+(custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ )
