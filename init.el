@@ -34,8 +34,9 @@
  '(delete-auto-save-files 1)
  '(make-backup-files nil)
  '(package-selected-packages
-   '(clang-format eri go-mode haskell-mode just-mode magit markdown-mode
-                  tree-sitter-langs typescript-mode vterm))
+   '(M2-d-mode agent-shell clang-format eri exec-path-from-shell go-mode
+               haskell-mode just-mode magit markdown-mode rust-mode
+               tree-sitter-langs typescript-mode vterm))
  '(safe-local-variable-values '((tags-file-name . "TAGS")))
  '(tool-bar-mode nil)
  '(truncate-lines t)
@@ -195,6 +196,14 @@
 (use-package tree-sitter)
 (use-package tree-sitter-langs)
 
+;;;;; Rust --------------------------------------------------------
+(use-package rust-mode
+  :ensure t
+  :hook (rust-mode . eglot-ensure)
+  :custom
+  (rust-format-on-save t))
+
+
 ;;;; Macaulay 2 --------------------------------------------------------
 
 ;; Macaulay 2 start
@@ -225,4 +234,5 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- )
+ '(default ((t (:inherit nil :extend nil :stipple nil :background "#02109b" :foreground "wheat" :inverse-video nil :box nil :strike-through nil :overline nil :underline nil :slant normal :weight regular :height 120 :width normal :foundry "nil" :family "Menlo")))))
+
