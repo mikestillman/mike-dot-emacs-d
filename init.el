@@ -60,8 +60,19 @@
 
 ;;;; Server ------------------------------------------------------------
 
-(server-start)
+(require 'server)
+(unless (server-running-p) (server-start))
+
 (setenv "EDITOR" "emacsclient")
+
+;;;; Terminal (emacs -nw inside tmux) ----------------------------------
+
+;; Kills (M-w, C-k, ...) also go to the clipboard of the terminal you are
+;; typing at, via tmux and OSC 52 -- e.g. the Mac's clipboard when this
+;; emacs runs in tmux on another machine over ssh.  Needs `set-clipboard on'
+;; in tmux.conf, and in iTerm2 "Applications in terminal may access
+;; clipboard".  Must be set in init.el: the terminal is set up right after.
+(setq xterm-tmux-extra-capabilities '(modifyOtherKeys setSelection))
 
 ;; Make `git help` readable in a shell buffer by stripping every char
 ;; (crude — strips everything matching ".", which happens to dodge the
