@@ -159,6 +159,16 @@
 
 (use-package magit)
 
+(use-package exec-path-from-shell
+  :if (or (display-graphic-p) (daemonp))
+  :config
+  (exec-path-from-shell-initialize))
+
+(use-package agent-shell
+  :commands (agent-shell
+             agent-shell-anthropic-start-claude-code
+             agent-shell-openai-start-codex))
+
 (use-package markdown-mode)
 
 (use-package haskell-mode
