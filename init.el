@@ -72,7 +72,7 @@
 ;; emacs runs in tmux on another machine over ssh.  Needs `set-clipboard on'
 ;; in tmux.conf, and in iTerm2 "Applications in terminal may access
 ;; clipboard".  Must be set in init.el: the terminal is set up right after.
-(setq xterm-tmux-extra-capabilities '(modifyOtherKeys setSelection))
+(setq xterm-tmux-extra-capabilities '(setSelection))
 
 ;; Make `git help` readable in a shell buffer by stripping every char
 ;; (crude — strips everything matching ".", which happens to dodge the
